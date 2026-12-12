@@ -1,0 +1,69 @@
+.cb-project-links, .ff-heading, .ff-demo form, .ff-questions, .ff-source button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cb-project-links { flex-wrap: wrap; gap: 12px 24px; }
+.cb-project-links span { font: 400 .77rem var(--mono); color: #aaa; }
+.cb-project-links span::before { content: '•'; margin-right: 7px; }
+.ff-flow { display: block; width: min(100%,392px); margin-top: 26px; fill: none; }
+.ff-track { stroke: #5a5a5a; }
+.ff-flow g > rect { fill: #111; stroke: #393939; }
+.ff-demo {
+  align-self: start;
+  min-width: 0;
+  padding: clamp(16px,2vw,28px);
+  border: 1px solid #303030;
+  border-radius: 18px;
+  background: linear-gradient(150deg,#131313,#080808 80%);
+  font-size: .91rem;
+  line-height: 1.56;
+  letter-spacing: -.012em;
+}
+.ff-heading { font-weight: 580; font-size: 1rem; letter-spacing: -.035em; }
+.ff-heading span, .ff-label, .ff-source small { color: #aaa; font: 400 .7rem/1.4 var(--mono); }
+.ff-heading span { margin-left: auto; letter-spacing: 0; }
+.ff-demo form { padding: 7px 8px 7px 14px; border: 1px solid #444; background: #050505; border-radius: 11px; margin-top: 20px; }
+.ff-demo form:focus-within { border-color: #bbb; }
+.ff-demo form > svg { flex: none; color: #999; }
+.ff-demo input { padding: 0; flex: 1; min-width: 0; border: 0; background: none; color: white; font: inherit; }
+.carbon .ff-demo input:focus { outline: none; }
+.ff-demo form button { justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: black; font-size: 18px; }
+.ff-demo form button:disabled { opacity: .35; cursor: default; }
+.ff-questions { flex-wrap: wrap; margin: 12px 0 24px; gap: 6px; }
+.ff-questions button { color: #bbb; border: 1px solid #343434; padding: 6px 10px; border-radius: 24px; font-size: .76rem; }
+.ff-questions button:is(:hover,[aria-pressed=true]) { background: #282828; border-color: #555; color: white; }
+.ff-label { font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.cb-work .ff-result p { color: #ededed; margin: 0 0 24px; }
+.ff-source { border-top: 1px solid #303030; }
+.ff-source button { width: 100%; min-height: 46px; padding-block: 9px; font-size: .86rem; text-align: left; }
+.ff-source svg, .ff-source small { flex-shrink: 0; }
+.ff-source small { margin-left: auto; }
+.ff-source button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ff-source button[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.cb-work .ff-source p { margin: 0 0 16px 27px; font-size: .85rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ff-result > div, .ff-source p { animation: cb-show .26s ease-out; }
+  .ff-signal {
+    stroke: #eee;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 4 116;
+    animation: ff-route 3s linear infinite;
+  }
+  @keyframes ff-route { to { stroke-dashoffset: -120; } }
+}
+@media (max-width: 760px) {
+  .ff-flow { margin-top: 20px; width: min(100%,330px); }
+  .ff-demo input { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .ff-demo form > svg, .ff-source small { display: none; }
+  .ff-heading { gap: 5px; font-size: .9rem; }
+  .ff-heading span { font-size: .62rem; }
+  .ff-source button span { flex: 1; }
+  .ff-demo form { gap: 4px; padding-left: 8px; }
+}
+@media (max-width: 380px) {
+  .ff-questions button { font-size: .71rem; padding-inline: 7px; }
+}

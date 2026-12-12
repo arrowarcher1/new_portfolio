@@ -1,4 +1,4 @@
-// All site content. The 3D scene and HTML overlay both read from here.
+// Shared portfolio content.
 
 export const LINKS = {
   github: 'https://github.com/arrowarcher1',
@@ -26,6 +26,8 @@ export const FEATURED_PROJECTS = [
     link: 'https://github.com/arrowarcher1/Converge',
     linkLabel: 'View on GitHub',
     image: '/images/converge-convo.webp',
+    imageWidth: 1600,
+    imageHeight: 1058,
     imageAlt: 'Converge UI showing two AI agents negotiating with live transcripts',
     color: '#ec4899',
   },
@@ -45,6 +47,8 @@ export const FEATURED_PROJECTS = [
     link: 'https://devpost.com/software/truth-trail',
     linkLabel: 'View on Devpost',
     image: '/images/truth-trail.webp',
+    imageWidth: 1400,
+    imageHeight: 952,
     imageAlt: 'Truth Trail forensic evidence dashboard with chain-of-custody trail',
     color: '#34d399',
   },
@@ -64,6 +68,8 @@ export const FEATURED_PROJECTS = [
     link: 'https://devpost.com/software/profpair',
     linkLabel: 'View on Devpost',
     image: '/images/profpair.webp',
+    imageWidth: 1400,
+    imageHeight: 736,
     imageAlt: 'ProfPair professor–student matching interface with review insights',
     color: '#22d3ee',
   },
@@ -89,7 +95,7 @@ export const ARCHIPELAGO_PROJECTS = [
   {
     id: 'portfolio',
     title: 'This Portfolio',
-    tagline: 'This site — React, Three.js, and deliberate motion',
+    tagline: 'Portfolio designs built with React, Canvas, and Three.js',
     tech: ['Three.js', 'React Three Fiber', 'Vite'],
     link: 'https://andrewvo.dev',
     color: '#fb7185',
@@ -100,36 +106,53 @@ export const EXPERIENCES = [
   {
     role: 'Software Engineer Intern',
     company: 'Vitu',
-    period: 'Jun 2026 — Present',
+    id: 'vitu-role',
+    period: 'Jun 2026 — Aug 2026',
     location: 'Agoura Hills, California · On-site',
     logo: '/images/logos/vitu.svg',
-    tech: ['Cryptography', 'Ledger Architecture', 'Capability Security', 'Distributed Systems'],
-    summary:
-      'Working on digital vehicle-titling infrastructure focused on turning state DMV title records into a cryptographically verifiable custody registry.',
+    tech: ['C#', '.NET', 'ASP.NET Core', 'immudb', 'Cryptography'],
+    summary: 'Built a digital vehicle-title transfer backend with ASP.NET Core REST APIs and a tamper-evident custody ledger.',
     bullets: [
-      'Designing trusted digital workflows for dealers, auctions, lenders, and buyers to verify ownership, coordinate lien release, and initiate title transfer',
-      'Shaping the system architecture and trust model around scoped capability codes and verifiable ledger proofs',
-      'Modeling lien and settlement choreography with privacy-aware ownership verification across DMVs, banks, marketplaces, and buyers',
+      'Bound transfer codes to verified users and expiration times, with validation-only access for auction houses',
+      'Parallelized sentiment analysis of support threads and internal events, making the pipeline roughly 32× faster',
+      'Integrated Dayforce employee search and organization charts into the company intranet',
     ],
     color: '#c7ff22',
   },
   {
     role: 'Capstone Software Engineer',
     company: 'Oracle',
+    id: 'oracle-role',
     logo: '/images/logos/oracle.svg',
-    period: 'Jan 2026 — Present',
+    period: 'Jan 2026 — Dec 2026',
     location: 'Capstone · Lehigh University',
-    tech: ['Go', 'Solidity', 'TypeScript', 'Docker', 'Kubernetes'],
+    tech: ['Go', 'Solidity', 'TypeScript', 'Hardhat', 'DIDComm'],
     bullets: [
-      'Implementing authorization capabilities chaincode in Go for Oracle Blockchain Platform — spec research, system design, and core operations for credential delegation and verification',
-      'Building and deploying chaincode features: query functions, standardized response handling, input validation',
-      'Developing a reusable cryptographic encoding package and porting chaincode to Solidity for EVM-compatible deployment',
+      'Implemented authorization capabilities chaincode in Go for Oracle Blockchain Platform — spec research, system design, and core operations for credential delegation and verification',
+      'Built and deployed chaincode features: query functions, standardized response handling, input validation',
+      'Developed a reusable cryptographic encoding package and ported chaincode to Solidity for EVM-compatible deployment',
     ],
     color: '#fbbf24',
   },
   {
+    role: 'Software Engineer Intern',
+    company: 'Vomar Products',
+    id: 'vomar',
+    logo: '/images/logos/vomar.svg',
+    period: 'Dec 2025 — Jan 2026',
+    location: 'Los Angeles, California · On-site',
+    tech: ['Node.js', 'React', 'SQL Server', 'Socket.io', 'WebSockets'],
+    bullets: [
+      'Architected a full-stack production tracking platform for 50+ employees — 75% less time spent on job lookups with real-time WebSocket updates across 166+ concurrent jobs',
+      'Engineered automated ERP integration syncing JobBOSS data every 5 minutes via RESTful API',
+      'Deployed role-based JWT auth, eliminating 15+ hrs/week of version-conflict rework',
+    ],
+    color: '#22d3ee',
+  },
+  {
     role: 'Compiler Research Intern',
     company: 'Lehigh University',
+    id: 'lehigh',
     logo: '/images/logos/lehigh.svg',
     period: 'May 2025 — Feb 2026',
     location: 'Bethlehem, Pennsylvania',
@@ -139,21 +162,6 @@ export const EXPERIENCES = [
       'Designed developer-friendly API abstractions reducing RDMA implementation complexity from weeks to hours',
     ],
     color: '#8b5cf6',
-  },
-  {
-    role: 'Software Engineer Intern',
-    company: 'Vomar Products',
-    // Clean wordmark (user-provided); mono transparent PNG for dark UI
-    logo: '/images/logos/vomar.png',
-    period: 'Dec 2025 — Jan 2026',
-    location: 'Canoga Park, California · On-site',
-    tech: ['Node.js', 'React', 'SQL Server', 'Socket.io'],
-    bullets: [
-      'Architected a full-stack production tracking platform for 50+ employees — 75% faster job lookups with real-time WebSocket updates across 166+ concurrent jobs',
-      'Engineered automated ERP integration syncing JobBOSS data every 5 minutes via RESTful API',
-      'Deployed role-based JWT auth, eliminating 15+ hrs/week of version-conflict rework',
-    ],
-    color: '#22d3ee',
   },
 ]
 
@@ -165,18 +173,3 @@ export const SKILL_CATEGORIES = [
   { label: 'Dev Tools', items: ['Git', 'Linux/Unix', 'Postman', 'LLVM', 'Maven', 'JUnit'] },
   { label: 'Specializations', items: ['Full-Stack Dev', 'ML / AI', 'System Design', 'Compiler Optimization', 'Blockchain', 'Real-Time Systems'] },
 ]
-
-// The journey: one entry per scroll "page", in order.
-export const STOPS = [
-  { id: 'hero', label: 'Arrival' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'converge', label: 'Converge' },
-  { id: 'truth-trail', label: 'Truth Trail' },
-  { id: 'profpair', label: 'ProfPair' },
-  { id: 'archipelago', label: 'More Work' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-]
-
-export const PAGES = STOPS.length
