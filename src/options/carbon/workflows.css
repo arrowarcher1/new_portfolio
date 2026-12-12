@@ -1,0 +1,106 @@
+.cb-affiliation, .cb-record { color: #aaa; font: 400 .76rem/1.6 var(--mono); }
+.cb-affiliation { margin-bottom: 16px; }
+.cb-workflow {
+  align-self: start;
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid #303030;
+  border-radius: 18px;
+  background: linear-gradient(150deg,#131313,#080808 80%);
+}
+.cb-workflow-head, .cb-record, .cb-workflow-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.cb-workflow-head button { color: #bbb; padding: 10px; margin: -8px; }
+.cb-workflow-head button:hover { color: white; }
+.cb-flow { display: flex; list-style: none; padding: 0; margin: 36px 0; }
+.cb-flow li {
+  position: relative; flex: 1; display: grid; justify-items: center; gap: 10px;
+  color: #999; font: .78rem var(--mono);
+}
+.cb-flow li::after {
+  content: ''; position: absolute; left: calc(50% + 31px); width: calc(100% - 62px);
+  height: 1px; background: #383838; top: 24px;
+}
+.cb-flow li:last-child::after { display: none; }
+.cb-flow span {
+  width: 48px; height: 48px; font-size: 21px; position: relative;
+  border-radius: 15px; display: grid; place-items: center; border: 1px solid #393939;
+}
+.cb-flow [aria-current], .cb-flow .complete { color: white; }
+.cb-flow [aria-current] span { color: black; background: var(--accent); }
+.cb-flow .complete::after { background: #bbb; }
+.cb-flow .complete span { border-color: #aaa; }
+.cb-flow span svg + svg {
+  position: absolute; bottom: -5px; right: -5px; font-size: 19px; padding: 3px;
+  color: black; background: white; border-radius: 50%; stroke-width: 3px;
+}
+.cb-record { border-top: 1px solid var(--line); padding-top: 18px; flex-wrap: wrap; }
+#oracle-panel .cb-record { margin-top: 16px; }
+#oracle-panel .cb-workflow p { min-height: 0; }
+.cb-record span:last-child { color: white; }
+.cb-work .cb-workflow p { min-height: 3.3em; color: #ddd; font-size: .94rem; margin: 12px 0 22px; }
+.cb-workflow-actions { flex-wrap: wrap; justify-content: start; }
+.cb-workflow-actions button {
+  font-size: .84rem; border: 1px solid #424242; padding: 10px 14px; border-radius: 24px; font-weight: 500;
+}
+.cb-workflow-actions button:first-child { background: white; color: black; }
+.cb-workflow-actions button:hover { border-color: #fff; }
+.cb-workflow-actions button:disabled { opacity: .65; }
+.cb-more details { border-top: 1px solid var(--line); }
+.cb-more details summary { list-style: none; cursor: pointer; border-top: 0; }
+.cb-more summary::-webkit-details-marker { display: none; }
+.cb-more details[open] summary svg { transform: rotate(45deg); }
+.cb-more details p, .cb-more details a { margin-bottom: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cb-flow span, .cb-flow li::after { transition: background-color .3s, color .3s; }
+  .cb-flow span svg + svg { animation: cb-show .3s ease-out; }
+}
+
+/* The desktop tab uses the sponsor wordmark. On small screens its O mark
+   sits above the name at the same scale as the other project symbols. */
+.cb-oracle-wordmark { width: 5.75em; height: 1.32em; object-fit: contain; filter: brightness(1.25); }
+.cb-oracle-name { position: absolute; clip-path: inset(50%); }
+#oracle-tab:not([aria-selected=true]):not(:hover) img { filter: grayscale(1) brightness(2); }
+.cb-proof-flow { margin: 28px 0 0; }
+.cb-proof-flow .cb-flow { margin: 0; }
+.cb-proof-flow li { padding-bottom: 30px; }
+.cb-proof-flow li::before {
+  content: ''; position: absolute; bottom: 0; height: 22px;
+  border-left: 1px dashed #555; left: 50%;
+}
+.cb-registry, .cb-registry span, .cb-registry button {
+  display: flex; align-items: center; gap: 8px;
+}
+.cb-registry {
+  justify-content: space-between; min-height: 44px; padding-inline: 15px;
+  background: #ffffff05; border: 1px solid #373737; border-radius: 9px;
+  font: .76rem var(--mono); color: #ddd;
+}
+.cb-registry button { min-height: 42px; }
+.cb-registry button i { width: 29px; border-radius: 15px; padding: 3px; background: white; }
+.cb-registry button i::before { content: ''; display: block; width: 12px; height: 12px; background: black; border-radius: 50%; }
+.cb-registry button[aria-checked=true] i::before { transform: translateX(11px); }
+.cb-registry button[aria-checked=false] { color: #ff9986; }
+.cb-registry button[aria-checked=false] i { background: #ff9986; }
+@media (prefers-reduced-motion: no-preference) {
+  .cb-registry button i::before { transition: transform .18s; }
+}
+@media (max-width: 760px) {
+  .cb-oracle-wordmark { display: none; }
+  .cb-oracle-name { position: static; clip-path: none; display: grid; justify-items: center; gap: 8px; }
+  .cb-oracle-name::before {
+    content: ''; width: 32px; height: 18px; margin: 4px 0;
+    border: 3.5px solid currentColor; border-radius: 20px;
+  }
+  [aria-selected=true] .cb-oracle-name::before { border-color: #ee503b; }
+}
+@media (max-width: 390px), (min-width: 761px) and (max-width: 880px) {
+  .cb-registry { font-size: .67rem; padding-inline: 8px; }
+  .cb-registry span, .cb-registry button { gap: 5px; }
+}
+@media (max-width: 420px) {
+  .cb-work .cb-affiliation { margin-bottom: 8px; }
+  .cb-proof-flow { margin: 18px 0 0; }
+  .cb-proof-flow li { padding-bottom: 20px; }
+  .cb-proof-flow li::before { height: 14px; }
+  .cb-record { padding-top: 12px; }
+  .cb-work .cb-workflow p { margin-bottom: 16px; }
+}
