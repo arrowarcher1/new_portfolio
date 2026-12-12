@@ -1,0 +1,97 @@
+% Build with pdflatex -output-directory=/tmp resume.tex, then copy the PDF to public/.
+\documentclass[letterpaper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{titlesec,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\DisableLigatures{encoding=*,family=*}
+\hypersetup{pdftitle={Andrew Van Ostrand - Software Engineering Resume},pdfauthor={Andrew Van Ostrand}}
+\pagestyle{empty}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\raggedbottom
+\titleformat{\section}{\fontsize{11.5}{13}\selectfont\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=13pt,label=\textbullet,itemsep=2pt,topsep=1.5pt,parsep=0pt,partopsep=0pt}
+\newcommand{\resumeEntry}[4]{%
+  \vspace{4pt}
+  {\bfseries #1}\hfill{\fontsize{9}{11}\selectfont #2}\par
+  \nopagebreak\vspace{2pt}
+  {\itshape #3}\hfill{\fontsize{9}{11}\selectfont #4}\par
+  \nopagebreak\vspace{1.5pt}
+}
+\newcommand{\resumeProject}[2]{%
+  \vspace{2pt}
+  {\bfseries #1}\enspace\textbar\enspace{\small #2}\par
+}
+\begin{document}
+\fontsize{10}{12.3}\selectfont
+\begin{center}
+  {\fontsize{23}{26}\selectfont\bfseries Andrew Van Ostrand}\par
+  \vspace{3pt}
+  {\small 818-699-2337\enspace\textbar\enspace
+  \href{mailto:andrew@andrewvo.dev}{andrew@andrewvo.dev}\enspace\textbar\enspace
+  \href{https://andrewvo.dev/}{andrewvo.dev}\enspace\textbar\enspace
+  \href{https://www.linkedin.com/in/andrew-v-o}{linkedin.com/in/andrew-v-o}\enspace\textbar\enspace
+  \href{https://github.com/arrowarcher1}{github.com/arrowarcher1}}
+\end{center}
+\vspace{-7pt}
+\section{Education}
+{\bfseries Lehigh University}\hfill Expected December 2026\par
+Bachelor of Science in Computer Science and Business\hfill \textbf{GPA:} 3.74/4.0\par
+\textbf{Coursework:} Data Structures \& Algorithms, Operating Systems, Databases, Software Engineering, Computer Architecture\par
+
+\section{Experience}
+\resumeEntry{Oracle}{Jan 2026 \textendash{} Dec 2026}{Capstone Software Engineer}{Bethlehem, PA}
+\begin{itemize}
+  \item Implemented capability-based authorization (ZCAP-LD) in Go for credential delegation, verification, and revocation. Packaged it as a reusable module for Oracle Blockchain Platform.
+  \item Designed typed registry queries and responses, documented the integration, and tested deployments via REST APIs.
+  \item Worked on porting credential logic to Solidity and tested proof replay across two deployed verifier contracts with Hardhat.
+\end{itemize}
+
+\resumeEntry{Vitu}{Jun 2026 \textendash{} Aug 2026}{Software Engineer Intern}{Agoura Hills, CA}
+\begin{itemize}
+  \item Built a C\# and .NET vehicle-title transfer backend with ASP.NET Core REST APIs designed for adoption by Montana and integration with dealers such as Carvana.
+  \item Bound time-limited transfer codes to verified users and added validation-only codes for auction houses.
+  \item Integrated immudb to record a tamper-evident chain of custody and verify title transfers cryptographically.
+  \item Parallelized a sentiment analysis pipeline linking support threads to internal events, making it roughly 32$\times$ faster.
+  \item Integrated Dayforce into the company intranet for employee lookup and organization charts.
+\end{itemize}
+
+\resumeEntry{Vomar Products}{Dec 2025 \textendash{} Jan 2026}{Software Engineer Intern}{Los Angeles, CA}
+\begin{itemize}
+  \item Built a Node.js and React production tracker for 50+ employees across 166+ active manufacturing jobs. Reduced job lookup time by 75\% with real-time Socket.io updates.
+  \item Automated JobBOSS synchronization with SQL Server every five minutes, eliminating duplicate entry and version conflicts that caused 15+ hours of weekly rework. Implemented JWT-based access control.
+\end{itemize}
+
+\resumeEntry{Lehigh University}{May 2025 \textendash{} Feb 2026}{Compiler Research Intern}{Bethlehem, PA}
+\begin{itemize}
+  \item Built an LLVM compiler framework in C++ to optimize persistence operations across non-volatile memory (NVM) and storage backed by remote direct memory access (RDMA).
+  \item Designed APIs for integrating and evaluating RDMA and persistence operations in research systems.
+\end{itemize}
+
+\section{Projects}
+\resumeProject{\href{https://frictionfree.andrewvo.dev/}{FrictionFree}}{TypeScript, PostgreSQL, pgvector, Groq}
+\begin{itemize}
+  \item Built team-scoped semantic search with pgvector to match new bug reports to past fixes across Slack, GitHub, Jira, Linear, and Confluence, even when engineers describe the same issue differently.
+  \item Streamed answers grounded in matching records via server-sent events and synced issue status with GitHub webhooks.
+\end{itemize}
+\resumeProject{\href{https://github.com/arrowarcher1/Converge}{Converge}}{TypeScript, Node.js, Hono, Anthropic Agent SDK}
+\begin{itemize}
+  \item Won \textbf{Best Idea} at an Agentathon for a negotiation system where two AI agents trade offers with private price limits.
+  \item Built a deterministic orchestrator with stagnation detection, turn limits, and explicit outcomes. Streamed live negotiation transcripts via server-sent events.
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages:} Go, Python, TypeScript, Java, C++, C\#, C, JavaScript, SQL, Solidity\par
+\textbf{Frameworks \& Libraries:} Node.js, React, Express, .NET, ASP.NET Core, Hono, Flask, Socket.io, Hardhat\par
+\textbf{Databases:} PostgreSQL, SQL Server, Oracle Database, immudb\par
+\textbf{Cloud \& Tools:} AWS (S3, EC2, Lambda, SageMaker, Comprehend), Docker, Git, Linux, Postman, LLVM\par
+\textbf{APIs \& Systems:} REST APIs, WebSockets, Server-Sent Events (SSE), JWT, Hyperledger Fabric, EVM\par
+\end{document}
